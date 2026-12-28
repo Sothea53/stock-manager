@@ -109,7 +109,7 @@ Note the token's expiry date. Pulls fail once it expires.
 
 1. Open **Applications → Create application → Container → Paste compose**.
 2. Paste `compose.sqlite.yml`.
-3. Set the image to `ghcr.io/sothea53/stock-manager:latest`.
+3. Check that the image is `ghcr.io/sothea53/stock-manager:latest`.
 4. Replace the `CHANGE_ME` values **in ServerAvatar only**. Never commit real values.
 5. If port 8080 is already used on the server, change only the left number, for example `127.0.0.1:8081:8080`.
 6. Create the application, using container port `8080`.

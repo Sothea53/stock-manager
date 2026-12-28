@@ -1,7 +1,7 @@
 # Step 2: uses the stock-db container. The app must be on stock-network.
 services:
   app:
-    image: mikey9898/stock-manager:1.0
+    image: ghcr.io/sothea53/stock-manager:latest
     restart: unless-stopped
     ports:
       - "127.0.0.1:8080:8080"
