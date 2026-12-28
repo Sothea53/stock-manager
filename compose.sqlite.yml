@@ -1,0 +1,16 @@
+# Step 1: no database container needed. Data is kept in the "data" volume.
+services:
+  app:
+    image: mikey9898/stock-manager:1.0
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      SECRET_KEY: "CHANGE_ME_LONG_RANDOM_VALUE"
+      ADMIN_USERNAME: "admin"
+      ADMIN_PASSWORD: "CHANGE_ME_STRONG_PASSWORD"
+    volumes:
+      - data:/data
+
+volumes:
+  data:

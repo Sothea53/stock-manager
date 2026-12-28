@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ "Edit product" if product else "Add product" }}{% endblock %}
+{% block content %}
+<form method="post" class="card narrow">
+  <h1>{{ "Edit product" if product else "Add product" }}</h1>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>SKU <input name="sku" maxlength="50" required value="{{ request.form.get('sku', product.sku if product else '') }}"></label>
+  <label>Name <input name="name" maxlength="150" required value="{{ request.form.get('name', product.name if product else '') }}"></label>
+  <label>Price (USD) <input name="price" type="number" min="0" step="0.01" required value="{{ request.form.get('price', product.price if product else '0.00') }}"></label>
+  {% if not product %}
+  <label>Opening quantity <input name="quantity" type="number" min="0" required value="{{ request.form.get('quantity', 0) }}"></label>
+  {% endif %}
+  <label>Low stock alert at <input name="low_stock" type="number" min="0" required value="{{ request.form.get('low_stock', product.low_stock if product else 5) }}"></label>
+  <div class="row"><a href="{{ url_for('index') }}">Cancel</a><button class="btn primary">Save</button></div>
+</form>
+{% if product %}
+<form method="post" action="{{ url_for('product_delete', product_id=product.id) }}" class="narrow end"
+      onsubmit="return confirm('Delete this product and its stock history?')">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <button class="btn danger">Delete product</button>
+</form>
+{% endif %}
+{% endblock %}

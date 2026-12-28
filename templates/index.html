@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Products{% endblock %}
+{% block content %}
+<div class="row">
+  <h1>Products</h1>
+  <a class="btn primary" href="{{ url_for('product_new') }}">Add product</a>
+</div>
+<dl class="stats">
+  <div><dt>Products</dt><dd>{{ totals[0] }}</dd></div>
+  <div><dt>Units in stock</dt><dd>{{ "{:,}".format(totals[1]|int) }}</dd></div>
+  <div><dt>Stock value</dt><dd>${{ "{:,.2f}".format(totals[2]) }}</dd></div>
+  <div><dt>Low stock</dt><dd>{{ low_count }}</dd></div>
+</dl>
+<form class="filters">
+  <input type="search" name="q" value="{{ search }}" placeholder="Search name or SKU" aria-label="Search name or SKU">
+  <label class="check"><input type="checkbox" name="low" value="1" {{ "checked" if low_only }}> Low stock only</label>
+  <button class="btn">Filter</button>
+</form>
+{% if products.items %}
+<div class="card table"><table>
+  <thead><tr><th>SKU</th><th>Name</th><th class="num">Price</th><th class="num">Quantity</th><th><span class="sr">Actions</span></th></tr></thead>
+  <tbody>
+  {% for p in products.items %}
+    <tr>
+      <td>{{ p.sku }}</td>
+      <td>{{ p.name }}</td>
+      <td class="num">${{ "{:,.2f}".format(p.price) }}</td>
+      <td class="num">{% if p.quantity <= p.low_stock %}<span class="badge">Low</span> {% endif %}{{ p.quantity }}</td>
+      <td class="actions">
+        <a href="{{ url_for('stock', product_id=p.id) }}">Stock in/out</a>
+        <a href="{{ url_for('product_edit', product_id=p.id) }}">Edit</a>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% if products.pages > 1 %}
+<nav class="row" aria-label="Pages">
+  <span>Page {{ products.page }} of {{ products.pages }}</span>
+  <span>
+  {% if products.has_prev %}<a class="btn" href="{{ url_for('index', page=products.prev_num, q=search, low='1' if low_only else None) }}">Previous</a>{% endif %}
+  {% if products.has_next %}<a class="btn" href="{{ url_for('index', page=products.next_num, q=search, low='1' if low_only else None) }}">Next</a>{% endif %}
+  </span>
+</nav>
+{% endif %}
+{% else %}
+<p class="card">{{ "No products match this filter." if search or low_only else "No products yet. Add your first one." }}</p>
+{% endif %}
+{% endblock %}
